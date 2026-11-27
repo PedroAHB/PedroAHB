@@ -1,0 +1,120 @@
+"""Gera o README.md (na pasta OUT_DIR) com as cores da paleta escolhida nos badges e cards.
+O conteudo do perfil fica todo aqui. Uso: python tools/build_readme.py  (ou build_all.py)
+"""
+import sys
+from pathlib import Path
+from string import Template
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from palette import OUT, P  # noqa: E402
+
+GH = "PedroAHB"
+THM = "https://tryhackme.com/p/pedroaugusto626"
+CREDLY = [  # (id do badge publico, imagem, nome)
+    ("dc0e4224-0c9b-482d-85f4-d558a650f6fc", "242902b5-f527-42ad-865e-977c9e1b5b58/image.png", "Cisco Ethical Hacker"),
+    ("6ebdb725-8821-421a-8a1f-190a0cba201f", "ddcc63a4-8ee9-42ef-8a68-cb7e39cfbfef/blob", "Google Cybersecurity Professional Certificate"),
+    ("513d4db8-0df6-4dbb-895c-1d8bf64dd107", "978f88dc-c247-4093-9d39-6efac3651297/image.png", "Cisco Network Technician Career Path"),
+    ("4a41c097-5e20-4558-8d5d-7879ee40ae3c", "92d90000-9c96-4dbd-a37d-8c47bf338bca/blob", "Cisco Digital Safety and Security Awareness"),
+    ("2b0b9b73-4db7-4fc4-a466-777871fcb870", "7bf55491-f0df-488f-84bf-4d51ada45316/blob", "Cisco Networking Academy Learn-A-Thon 2026"),
+]
+
+
+def title(slug, alt):
+    return (f'<picture>\n<source media="(prefers-color-scheme: dark)" srcset="assets/titles/{slug}-dark.svg" />\n'
+            f'<img src="assets/titles/{slug}-light.svg" width="100%" alt="{alt}" />\n</picture>')
+
+
+TEMPLATE = Template("""<div align="center">
+<img src="assets/header.svg" width="100%" alt="Pedro Hackner: Cybersecurity / Cloud Security / Ethical Hacker" />
+<p>
+<a href="https://www.linkedin.com/in/pedrohackner"><img src="https://img.shields.io/badge/-LinkedIn-$b1?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="mailto:pedroaugusto626@gmail.com"><img src="https://img.shields.io/badge/-Email-$b2?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+<a href="$thm"><img src="https://img.shields.io/badge/-TryHackMe-$b1?style=for-the-badge&logo=tryhackme&logoColor=white" alt="TryHackMe" /></a>
+<a href="https://www.credly.com/users/pedro-augusto-hackner-bittencourt"><img src="https://img.shields.io/badge/-Credly-$b2?style=for-the-badge&logo=credly&logoColor=white" alt="Credly" /></a>
+</p>
+</div>
+
+$t_whoami
+
+<img src="assets/terminal.svg" width="100%" alt="$$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2)." />
+
+$t_certs
+
+<p align="center">
+$credly
+</p>
+
+<p align="center">
+<a href="$thm"><img src="https://img.shields.io/badge/TryHackMe_Path-Security_Engineer-$b1?style=for-the-badge&logo=tryhackme&logoColor=white&labelColor=$blabel" alt="TryHackMe Security Engineer path" /></a>
+<a href="$thm"><img src="https://img.shields.io/badge/TryHackMe_Path-DevSecOps-$b1?style=for-the-badge&logo=tryhackme&logoColor=white&labelColor=$blabel" alt="TryHackMe DevSecOps path" /></a>
+<br />
+<a href="$thm"><img src="https://img.shields.io/badge/TryHackMe-Top_8%25-$b2?style=flat-square&logo=tryhackme&logoColor=white&labelColor=$blabel" alt="TryHackMe top 8%" /></a>
+<a href="$thm"><img src="https://img.shields.io/badge/Level-8-$b2?style=flat-square&labelColor=$blabel" alt="TryHackMe level 8" /></a>
+<a href="$thm"><img src="https://img.shields.io/badge/Rooms-47-$b2?style=flat-square&labelColor=$blabel" alt="47 rooms completed" /></a>
+<a href="$thm"><img src="https://img.shields.io/badge/Badges-12-$b2?style=flat-square&labelColor=$blabel" alt="12 TryHackMe badges" /></a>
+</p>
+
+$t_stack
+
+<p align="center">
+<img src="https://skillicons.dev/icons?i=linux,kali,windows,py,java,cpp,html,css,git,github,aws&theme=dark&perline=11" alt="Linux, Kali Linux, Windows, Python, Java, C++, HTML, CSS, Git, GitHub, AWS" />
+</p>
+
+$t_studying
+
+<table align="center">
+<tr>
+<td width="50%" valign="top">
+
+**Cloud Security · AWS**<br />
+Securing cloud workloads: identity and access management, hardening, logging and monitoring.
+
+</td>
+<td width="50%" valign="top">
+
+**Blue Team · SOC**<br />
+Threat detection, SIEM, log analysis and incident response.
+
+</td>
+</tr>
+</table>
+
+$t_stats
+
+<p align="center">
+<img src="https://github-readme-stats.vercel.app/api?username=$gh&show_icons=true&custom_title=GitHub%20Stats&bg_color=$s_bg&title_color=$s_title&text_color=$s_text&icon_color=$s_icon&border_color=$s_border&ring_color=$s_ring" height="170" alt="GitHub stats" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=$gh&layout=compact&langs_count=6&bg_color=$s_bg&title_color=$s_title&text_color=$s_text&border_color=$s_border" height="170" alt="Top languages" />
+</p>
+
+<p align="center">
+<img src="https://streak-stats.demolab.com?user=$gh&background=$s_bg&border=$s_border&stroke=$s_border&ring=$s_ring&fire=$k_fire&currStreakNum=$k_num&sideNums=$k_num&currStreakLabel=$k_label&sideLabels=$k_side&dates=$k_dates" alt="GitHub streak" />
+</p>
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/$gh/$gh/output/$snake-dark.svg" />
+<img src="https://raw.githubusercontent.com/$gh/$gh/output/$snake-light.svg" width="100%" alt="Snake eating my contribution graph" />
+</picture>
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg" />
+<img src="assets/projects-light.svg" width="100%" alt="Projects: loading... new security projects coming soon" />
+</picture>
+""")
+
+
+def main():
+    credly = "\n".join(
+        f'<a href="https://www.credly.com/badges/{bid}/public_url"><img src="https://images.credly.com/images/{img}" width="88" alt="{name}" /></a>'
+        for bid, img, name in CREDLY)
+    text = TEMPLATE.substitute(
+        P["readme"], gh=GH, thm=THM, credly=credly,
+        t_whoami=title("whoami", "whoami"), t_certs=title("certifications", "Certifications"),
+        t_stack=title("stack", "Tech Stack"), t_studying=title("studying", "Studying Now"),
+        t_stats=title("stats", "GitHub Stats"))
+    out = OUT / "README.md"
+    out.write_text(text, encoding="utf-8", newline="\n")
+    print("ok ->", out)
+
+
+if __name__ == "__main__":
+    main()

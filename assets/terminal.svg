@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="484" viewBox="0 0 1200 484" role="img" aria-label="whoami terminal">
+  <title>whoami</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#09090b"/><stop offset="1" stop-color="#131316"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="1" cy="1" r="0.9">
+      <stop offset="0" stop-color="#d4d4d8" stop-opacity="0.1"/><stop offset="1" stop-color="#71717a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" fill-opacity="0.03"/></pattern>
+    <clipPath id="card"><rect width="1200" height="484" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .t { font: 500 22px 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace; }
+    .show { opacity: 0; animation: show 0.01s linear forwards; }
+    .type { clip-path: inset(0 100% 0 0); animation-name: type; animation-fill-mode: forwards; }
+    .cursor { opacity: 0; animation: blink 1s steps(1) infinite; }
+    @keyframes show { to { opacity: 1; } }
+    @keyframes type { to { clip-path: inset(0 0 0 0); } }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .show, .type { animation: none; opacity: 1; clip-path: none; }
+    }
+  </style>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="484" fill="url(#bg)"/>
+    <rect width="1200" height="484" fill="url(#glow)"/>
+    <rect width="1200" height="46" fill="#ffffff" fill-opacity="0.04"/>
+    <circle cx="30" cy="23" r="7" fill="#e4e4e7"/><circle cx="54" cy="23" r="7" fill="#a1a1aa"/><circle cx="78" cy="23" r="7" fill="#3f3f46"/>
+    <text x="600.0" y="29" text-anchor="middle" class="t" style="font-size:17px" fill="#71717a">pedro@hackner: ~</text>
+        <text x="34" y="82" class="t show" style="animation-delay:0.40s"><tspan fill="#e4e4e7" font-weight="700">pedro@hackner</tspan><tspan fill="#a1a1aa">:~$ </tspan></text>
+    <text x="265.9" y="82" class="t type" fill="#fafafa" style="animation-delay:0.65s;animation-duration:0.33s;animation-timing-function:steps(6,end)">whoami</text>
+    <text x="34" y="116" class="t show" fill="#b4b4bc" xml:space="preserve" style="animation-delay:1.18s">Pedro Hackner · Information Systems student @ UFVJM (2021 - 2027) · Brazil</text>
+    <text x="34" y="158" class="t show" style="animation-delay:1.53s"><tspan fill="#e4e4e7" font-weight="700">pedro@hackner</tspan><tspan fill="#a1a1aa">:~$ </tspan></text>
+    <text x="265.9" y="158" class="t type" fill="#fafafa" style="animation-delay:1.78s;animation-duration:0.71s;animation-timing-function:steps(13,end)">cat about.txt</text>
+    <text x="34" y="192" class="t show" fill="#b4b4bc" xml:space="preserve" style="animation-delay:2.70s">Aspiring cybersecurity professional focused on cloud security and ethical</text>
+    <text x="34" y="226" class="t show" fill="#b4b4bc" xml:space="preserve" style="animation-delay:2.70s">hacking. Background in systems development, process automation (n8n)</text>
+    <text x="34" y="260" class="t show" fill="#b4b4bc" xml:space="preserve" style="animation-delay:2.70s">and IT support: hardware, operating systems and networks.</text>
+    <text x="34" y="302" class="t show" style="animation-delay:3.05s"><tspan fill="#e4e4e7" font-weight="700">pedro@hackner</tspan><tspan fill="#a1a1aa">:~$ </tspan></text>
+    <text x="265.9" y="302" class="t type" fill="#fafafa" style="animation-delay:3.30s;animation-duration:0.77s;animation-timing-function:steps(14,end)">ls ~/interests</text>
+    <text x="34" y="336" class="t show" fill="#a1a1aa" xml:space="preserve" style="animation-delay:4.27s">blue-team/   cloud-security/   ethical-hacking/   networks/</text>
+    <text x="34" y="378" class="t show" style="animation-delay:4.62s"><tspan fill="#e4e4e7" font-weight="700">pedro@hackner</tspan><tspan fill="#a1a1aa">:~$ </tspan></text>
+    <text x="265.9" y="378" class="t type" fill="#fafafa" style="animation-delay:4.87s;animation-duration:0.55s;animation-timing-function:steps(10,end)">echo $LANG</text>
+    <text x="34" y="412" class="t show" fill="#b4b4bc" xml:space="preserve" style="animation-delay:5.62s">pt_BR (native) · en_US (Cambridge FCE B2)</text>
+    <text x="34" y="454" class="t show" style="animation-delay:5.96s"><tspan fill="#e4e4e7" font-weight="700">pedro@hackner</tspan><tspan fill="#a1a1aa">:~$ </tspan></text>
+    <rect x="267.9" y="435" width="13.6" height="25" fill="#e4e4e7" class="cursor" style="animation-delay:5.96s"/>
+    <rect width="1200" height="484" fill="url(#scan)"/>
+    <rect x="1" y="1" width="1198" height="482" rx="17" fill="none" stroke="#e4e4e7" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+</svg>

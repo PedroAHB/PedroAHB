@@ -1,0 +1,5 @@
+# Material de trabalho que nao vai para o perfil publico
+prompts/
+art/
+.claude/
+__pycache__/
