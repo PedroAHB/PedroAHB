@@ -6,6 +6,7 @@ from pathlib import Path
 from string import Template
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_cards import PROJECTS  # noqa: E402
 from palette import OUT, P  # noqa: E402
 
 GH = "PedroAHB"
@@ -95,9 +96,15 @@ $t_stats
 <img src="https://raw.githubusercontent.com/$gh/$gh/output/$snake-light.svg" width="100%" alt="Snake eating my contribution graph" />
 </picture>
 
+$t_projects
+
+<p align="center">
+$projects
+</p>
+
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg" />
-<img src="assets/projects-light.svg" width="100%" alt="Projects: loading... new security projects coming soon" />
+<img src="assets/projects-light.svg" width="100%" alt="Coming soon: loading... more projects on the way" />
 </picture>
 """)
 
@@ -106,8 +113,13 @@ def main():
     credly = "\n".join(
         f'<a href="https://www.credly.com/badges/{bid}/public_url"><img src="https://images.credly.com/images/{img}" width="88" alt="{name}" /></a>'
         for bid, img, name in CREDLY)
+    # largura fixa: lado a lado no desktop, um embaixo do outro no celular
+    projects = "\n".join(
+        f'<a href="https://github.com/{GH}/{p["repo"]}"><img src="assets/cards/{p["repo"]}.svg" width="415" alt="{p["repo"]}: {p["desc"]}" /></a>'
+        for p in PROJECTS)
     text = TEMPLATE.substitute(
-        P["readme"], gh=GH, thm=THM, credly=credly,
+        P["readme"], gh=GH, thm=THM, credly=credly, projects=projects,
+        t_projects=title("projects", "Projects"),
         t_whoami=title("whoami", "whoami"), t_certs=title("certifications", "Certifications"),
         t_stack=title("stack", "Tech Stack"), t_studying=title("studying", "Studying Now"),
         t_stats=title("stats", "GitHub Stats"))

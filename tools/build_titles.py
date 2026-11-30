@@ -19,7 +19,7 @@ TITLES = {
     "stack": "Tech Stack",
     "studying": "Studying Now",
     "stats": "GitHub Stats",
-    # "Projects" fica dentro do card (tools/build_projects.py)
+    "projects": "Projects",
 }
 W, H = 1200, 84
 SIZE = 58

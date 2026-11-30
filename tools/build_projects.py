@@ -1,4 +1,4 @@
-"""Gera assets/projects-dark.svg e projects-light.svg: titulo "Projects" + card no mesmo
+"""Gera assets/projects-dark.svg e projects-light.svg: titulo "Coming Soon" + card no mesmo
 estilo do header, com "Loading" na fonte SDGlitch (glitch sincronizado), pontinhos e barra
 de progresso animados, e o Benimaru (arte sentada) sentado na borda de cima do card, a direita.
 As duas versoes so mudam as cores do titulo (que fica fora do card, sobre o fundo do GitHub).
@@ -22,7 +22,7 @@ from palette import ASSETS, P  # noqa: E402
 FIG = ROOT / "assets" / "benimaru-sentado.png"
 FIG_SEAT = 0.615   # fracao da altura da arte onde ficam as palmas (prep_figure.py)
 FIG_H = 280        # altura do Benimaru no SVG
-TITLE = "Projects"  # titulo da secao, desenhado no espaco livre a esquerda do Benimaru
+TITLE = "Coming Soon"  # desenhado no espaco livre a esquerda do Benimaru
 TITLE_SIZE = 58
 SEAT_X = W - 150   # centro do Benimaru (perto do fim do card, a direita)
 TOP_PAD = 12
@@ -32,7 +32,7 @@ SIZE = 120
 
 
 def title_svg(font, theme, baseline, line_end):
-    """Titulo 'Projects' igual aos outros titulos de secao (versao dark ou light)."""
+    """Titulo igual aos outros titulos de secao (versao dark ou light)."""
     t = THEMES[theme]
     d, width, cap_h = text_path(font, TITLE, TITLE_SIZE, 34, baseline, 0.03)
     cap_top = baseline - cap_h
