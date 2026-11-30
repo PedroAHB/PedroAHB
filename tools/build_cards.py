@@ -37,7 +37,7 @@ DESC_COLS = 33       # o texto termina antes das pernas do Benimaru
 
 FIG = ROOT / "assets" / "benimaru-sentado.png"
 FIG_SEAT = 0.615     # fracao da altura da arte onde ficam as palmas (prep_figure.py)
-FIG_H = 372.6        # altura do Benimaru no SVG
+FIG_H = 310.5        # altura do Benimaru no SVG
 SEAT_X = 492         # centro dele, perto do fim do card
 STRIP = round(10 + FIG_H * FIG_SEAT)   # faixa acima dos dois primeiros cards
 
