@@ -6,7 +6,7 @@ from pathlib import Path
 from string import Template
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_cards import PROJECTS  # noqa: E402
+from build_cards import PROJECTS, filename, variants  # noqa: E402
 from palette import OUT, P  # noqa: E402
 
 GH = "PedroAHB"
@@ -23,6 +23,15 @@ CREDLY = [  # (id do badge publico, imagem, nome)
 def title(slug, alt):
     return (f'<picture>\n<source media="(prefers-color-scheme: dark)" srcset="assets/titles/{slug}-dark.svg" />\n'
             f'<img src="assets/titles/{slug}-light.svg" width="100%" alt="{alt}" />\n</picture>')
+
+
+def project_link(i, p):
+    dark, light = (variants(i) * 2)[:2]
+    img = f'<img src="assets/cards/{filename(p, light)}" width="415" alt="{p["repo"]}: {p["desc"]}" />'
+    if dark != light:
+        img = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/{filename(p, dark)}" />'
+               f'{img}</picture>')
+    return f'<a href="https://github.com/{GH}/{p["repo"]}">{img}</a>'
 
 
 TEMPLATE = Template("""<div align="center">
@@ -96,16 +105,9 @@ $t_stats
 <img src="https://raw.githubusercontent.com/$gh/$gh/output/$snake-light.svg" width="100%" alt="Snake eating my contribution graph" />
 </picture>
 
-$t_projects
-
 <p align="center">
 $projects
 </p>
-
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg" />
-<img src="assets/projects-light.svg" width="100%" alt="Coming soon: loading... more projects on the way" />
-</picture>
 """)
 
 
@@ -114,12 +116,9 @@ def main():
         f'<a href="https://www.credly.com/badges/{bid}/public_url"><img src="https://images.credly.com/images/{img}" width="88" alt="{name}" /></a>'
         for bid, img, name in CREDLY)
     # largura fixa: lado a lado no desktop, um embaixo do outro no celular
-    projects = "\n".join(
-        f'<a href="https://github.com/{GH}/{p["repo"]}"><img src="assets/cards/{p["repo"]}.svg" width="415" alt="{p["repo"]}: {p["desc"]}" /></a>'
-        for p in PROJECTS)
+    projects = "\n".join(project_link(i, p) for i, p in enumerate(PROJECTS))
     text = TEMPLATE.substitute(
         P["readme"], gh=GH, thm=THM, credly=credly, projects=projects,
-        t_projects=title("projects", "Projects"),
         t_whoami=title("whoami", "whoami"), t_certs=title("certifications", "Certifications"),
         t_stack=title("stack", "Tech Stack"), t_studying=title("studying", "Studying Now"),
         t_stats=title("stats", "GitHub Stats"))

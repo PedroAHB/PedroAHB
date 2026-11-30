@@ -88,17 +88,7 @@ Threat detection, SIEM, log analysis and incident response.
 <img src="https://raw.githubusercontent.com/PedroAHB/PedroAHB/output/snake-sobrio-light.svg" width="100%" alt="Snake eating my contribution graph" />
 </picture>
 
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/titles/projects-dark.svg" />
-<img src="assets/titles/projects-light.svg" width="100%" alt="Projects" />
-</picture>
-
 <p align="center">
-<a href="https://github.com/PedroAHB/guia-ciberseguranca"><img src="assets/cards/guia-ciberseguranca.svg" width="415" alt="guia-ciberseguranca: Guide to cybersecurity tools for the Kali Linux operating system." /></a>
+<a href="https://github.com/PedroAHB/guia-ciberseguranca"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/guia-ciberseguranca-dark.svg" /><img src="assets/cards/guia-ciberseguranca-light.svg" width="415" alt="guia-ciberseguranca: Guide to cybersecurity tools for the Kali Linux operating system." /></picture></a>
 <a href="https://github.com/PedroAHB/sistema-locacao"><img src="assets/cards/sistema-locacao.svg" width="415" alt="sistema-locacao: Offline management system for equipment rental companies, built with Python, FastAPI and SQLite." /></a>
 </p>
-
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/projects-dark.svg" />
-<img src="assets/projects-light.svg" width="100%" alt="Coming soon: loading... more projects on the way" />
-</picture>

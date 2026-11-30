@@ -1,4 +1,4 @@
-"""Gera o perfil inteiro (header, titulos, terminal, card Projects e README) numa paleta.
+"""Gera o perfil inteiro (header, titulos, terminal, cards de projeto e README) numa paleta.
 
   python tools/build_all.py                          # sobrio -> raiz do projeto (o que vai pro GitHub)
   python tools/build_all.py fogo versoes/fogo        # versao fogo cyber, guardada em versoes/fogo
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STEPS = ["build_header.py", "build_titles.py", "build_terminal.py", "build_cards.py", "build_projects.py", "build_readme.py"]
+STEPS = ["build_header.py", "build_titles.py", "build_terminal.py", "build_cards.py", "build_readme.py"]
 
 
 def main():

@@ -4,6 +4,9 @@ de progresso animados, e o Benimaru (arte sentada) sentado na borda de cima do c
 As duas versoes so mudam as cores do titulo (que fica fora do card, sobre o fundo do GitHub).
 Cores em tools/palette.py.
 
+Card fora do README atual (guardado para reuso): nao faz parte do build_all.py. O titulo
+(title_svg) e usado pelo build_cards.py.
+
 Uso:  python tools/build_projects.py
 """
 import base64
@@ -31,10 +34,10 @@ TEXT = "Loading"
 SIZE = 120
 
 
-def title_svg(font, theme, baseline, line_end):
+def title_svg(font, theme, baseline, line_end, text=None):
     """Titulo igual aos outros titulos de secao (versao dark ou light)."""
     t = THEMES[theme]
-    d, width, cap_h = text_path(font, TITLE, TITLE_SIZE, 34, baseline, 0.03)
+    d, width, cap_h = text_path(font, text or TITLE, TITLE_SIZE, 34, baseline, 0.03)
     cap_top = baseline - cap_h
     end = 34 + width + 26
     g0, g1, g2 = t["grad"]
