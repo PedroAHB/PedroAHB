@@ -20,7 +20,7 @@
 <img src="assets/titles/resume-light.svg" width="100%" alt="Resume" />
 </picture>
 
-<a href="https://github.com/PedroAHB/Curriculo_Pedro_LaTeX"><img src="assets/cards/resume.svg" width="100%" alt="Curriculo_Pedro_LaTeX: My resume as code: written in LaTeX with the moderncv class, versioned with Git and edited in Overleaf." /></a>
+<a href="https://github.com/PedroAHB/Curriculum_Pedro_Latex"><img src="assets/cards/resume.svg" width="100%" alt="Curriculum_Pedro_Latex: My resume as code: written in LaTeX with the moderncv class, versioned with Git and edited in Overleaf." /></a>
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/titles/certifications-dark.svg" />

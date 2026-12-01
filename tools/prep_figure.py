@@ -4,8 +4,9 @@ para embutir nos SVGs.
 Uso:
   python tools/prep_figure.py art/benimaru-retocado.png --seat-y 1250 --out assets/benimaru-sentado.png
   python tools/prep_figure.py art/benimaru-encostado-gemini.jpg --height 600 --out assets/benimaru-encostado.png
-  python tools/prep_figure.py art/benimaru-curriculo-retocado.png --flat --height 520 --out assets/benimaru-curriculo.png
+  python tools/prep_figure.py art/benimaru-curriculo-en.png --height 520 --out assets/benimaru-curriculo.png
     --flat:   fundo de uma cor so, que nao e verde (remove so o que encosta na borda da imagem)
+    Se a arte ja tiver fundo transparente, ele e usado como esta.
     --seat-y: altura (px, na imagem original) da beirada da mureta, onde
               ficam as palmas das mãos (só para a arte sentada).
 """
@@ -66,7 +67,11 @@ def main():
     ap.add_argument("--flat", action="store_true", help="fundo liso em vez de chroma key verde")
     args = ap.parse_args()
 
-    rgba = (flat if args.flat else chroma)(Image.open(args.src))
+    img = Image.open(args.src)
+    if img.mode == "RGBA" and img.getchannel("A").getextrema()[0] == 0:
+        rgba = img
+    else:
+        rgba = (flat if args.flat else chroma)(img)
     bbox = rgba.getchannel("A").point(lambda v: 255 if v > 25 else 0).getbbox()
     pad = 4
     x0, y0 = max(bbox[0] - pad, 0), max(bbox[1] - pad, 0)

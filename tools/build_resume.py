@@ -1,5 +1,5 @@
 """Gera assets/cards/resume.svg: card largo da secao Resume, que leva ao repositorio do
-curriculo em LaTeX. O Benimaru (arte da capa do proprio repositorio) segura o curriculo.
+curriculo em LaTeX (versao em ingles). O Benimaru (arte da capa do proprio repositorio) segura o curriculo.
 
 Uso:  python tools/build_resume.py   (ou build_all.py)
 """
@@ -15,10 +15,10 @@ from build_header import ROOT, figure_glitch  # noqa: E402
 from glitch import anim_move, burst  # noqa: E402
 from palette import ASSETS, P  # noqa: E402
 
-REPO = "Curriculo_Pedro_LaTeX"
+REPO = "Curriculum_Pedro_Latex"
 DESC = ["My resume as code: written in LaTeX with the moderncv",
         "class, versioned with Git and edited in Overleaf."]
-TAGS = ["LaTeX", "moderncv", "Overleaf", "Portuguese"]
+TAGS = ["LaTeX", "moderncv", "Overleaf", "English"]
 
 W, H = 1000, 236
 PAD = 40
