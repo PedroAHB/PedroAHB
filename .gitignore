@@ -3,3 +3,4 @@ prompts/
 art/
 .claude/
 __pycache__/
+dist/

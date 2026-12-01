@@ -17,9 +17,9 @@ from fontTools.ttLib import TTFont
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_header import (DEFAULT_FONT, FLICK_KT, ROOT, W, anim, anim_move, burst,  # noqa: E402
-                          embers, figure_glitch, text_path)
+from build_header import DEFAULT_FONT, ROOT, W, embers, figure_glitch, text_path  # noqa: E402
 from build_titles import THEMES  # noqa: E402
+from glitch import FLICK_KT, anim, anim_move, burst  # noqa: E402
 from palette import ASSETS, P  # noqa: E402
 
 FIG = ROOT / "assets" / "benimaru-sentado.png"

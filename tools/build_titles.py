@@ -10,7 +10,8 @@ from pathlib import Path
 from fontTools.ttLib import TTFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_header import DEFAULT_FONT, ROOT, anim_move, burst, text_path  # noqa: E402
+from build_header import DEFAULT_FONT, ROOT, text_path  # noqa: E402
+from glitch import anim_move, burst  # noqa: E402
 from palette import ASSETS, P  # noqa: E402
 
 TITLES = {

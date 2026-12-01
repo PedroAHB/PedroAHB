@@ -29,6 +29,7 @@ from fontTools.ttLib import TTFont
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from glitch import FLICK_KT, anim, anim_move, burst  # noqa: E402
 from palette import ASSETS, P, tint  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,27 +59,6 @@ MARK_D = ("M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 
 BANDS = [(0.13, 0.045, 0.035), (0.33, 0.03, -0.05), (0.50, 0.055, 0.04), (0.69, 0.03, -0.035), (0.84, 0.045, 0.05)]
 CUTS = [0.255, 0.445, 0.62, 0.785]
 DASHES = [(0.15, -0.07, 0.11), (0.345, 0.97, 0.12), (0.52, -0.09, 0.13), (0.705, 0.95, 0.09), (0.86, -0.04, 0.08)]
-
-# Relogio unico do glitch (tudo em SMIL, para nome, logo e Benimaru ficarem em sincronia exata).
-# Ciclo de 4s; rajada de 3.44s a 3.88s em 3 estados (s1, s2, s3); fora disso, tudo parado.
-KT = "0;0.86;0.9;0.94;0.97;1"          # base | s1 | s2 | s3 | base | base
-FLICK_KT = "0;0.87;0.88;0.93;0.94;1"   # piscadas curtas dentro da rajada
-
-
-def anim(attr, vals, kt=KT):
-    return (f'<animate attributeName="{attr}" dur="4s" repeatCount="indefinite" calcMode="discrete" '
-            f'values="{";".join(str(v) for v in vals)}" keyTimes="{kt}"/>')
-
-
-def anim_move(vals):
-    """vals: 6 pares (dx, dy), um por keyTime."""
-    v = ";".join(f"{dx} {dy}" for dx, dy in vals)
-    return (f'<animateTransform attributeName="transform" type="translate" dur="4s" repeatCount="indefinite" '
-            f'calcMode="discrete" values="{v}" keyTimes="{KT}"/>')
-
-
-def burst(base, s1, s2, s3):
-    return [base, s1, s2, s3, base, base]
 
 
 def text_path(font, text, size, x0, baseline, tracking):

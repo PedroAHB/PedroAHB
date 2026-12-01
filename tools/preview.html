@@ -21,6 +21,8 @@
   const dir = new URLSearchParams(location.search).get('dir') || '';
   if (dir) document.querySelector('base').href = '/' + dir.replace(/^\/|\/$/g, '') + '/';
   fetch('README.md?' + Date.now()).then(r => r.text()).then(t => {
+    // cards de estatisticas: usa os gerados localmente (python tools/build_stats.py dist)
+    t = t.replace(/https:\/\/raw\.githubusercontent\.com\/[^"]+\/output\/(stats|langs)-/g, '/dist/$1-');
     document.getElementById('c').innerHTML = marked.parse(t);
   });
 </script>
