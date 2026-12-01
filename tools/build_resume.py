@@ -23,7 +23,7 @@ TAGS = ["LaTeX", "moderncv", "Overleaf", "Portuguese"]
 W, H = 1000, 236
 PAD = 40
 FONT = "'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace"
-NAME_FS, DESC_FS, TAG_FS = 28, 21, 17
+NAME_FS, DESC_FS, TAG_FS = 24, 18, 15
 
 FIG = ROOT / "assets" / "benimaru-curriculo.png"
 FIG_H = 226          # encosta na base do card (a arte e cortada na cintura)
@@ -34,11 +34,11 @@ def main():
     tags, x = "", PAD
     for t in TAGS:
         w = len(t) * TAG_FS * 0.62 + 26
-        tags += (f'<rect x="{x:.0f}" y="166" width="{w:.0f}" height="32" rx="7" fill="{P["accent"]}" fill-opacity="0.07" '
+        tags += (f'<rect x="{x:.0f}" y="158" width="{w:.0f}" height="28" rx="6" fill="{P["accent"]}" fill-opacity="0.07" '
                  f'stroke="{P["accent"]}" stroke-opacity="{P["border_op"]}"/>'
-                 f'<text x="{x + w / 2:.0f}" y="188" text-anchor="middle" class="g">{escape(t)}</text>')
+                 f'<text x="{x + w / 2:.0f}" y="177" text-anchor="middle" class="g">{escape(t)}</text>')
         x += w + 12
-    desc = "".join(f'<text x="{PAD}" y="{106 + i * 30}" class="d">{escape(line)}</text>' for i, line in enumerate(DESC))
+    desc = "".join(f'<text x="{PAD}" y="{108 + i * 26}" class="d">{escape(line)}</text>' for i, line in enumerate(DESC))
     move_a = anim_move(burst((0, 0), (-6, 1), (4, -1), (-5, 0)))
     move_b = anim_move(burst((0, 0), (6, -1), (-4, 1), (5, 0)))
 
@@ -71,9 +71,9 @@ def main():
   <g clip-path="url(#card)">
     <rect width="{W}" height="{H}" fill="url(#bg)"/>
     <rect width="{W}" height="{H}" fill="url(#glow)"/>
-    <text x="{PAD}" y="62" class="n" fill="{P['pink']}" fill-opacity="{P['pink_op']}">{REPO}{move_a}</text>
-    <text x="{PAD}" y="62" class="n" fill="{P['amber']}" fill-opacity="{P['amber_op']}">{REPO}{move_b}</text>
-    <text x="{PAD}" y="62" class="n" fill="{P['bright']}">{REPO}</text>
+    <text x="{PAD}" y="68" class="n" fill="{P['pink']}" fill-opacity="{P['pink_op']}">{REPO}{move_a}</text>
+    <text x="{PAD}" y="68" class="n" fill="{P['amber']}" fill-opacity="{P['amber_op']}">{REPO}{move_b}</text>
+    <text x="{PAD}" y="68" class="n" fill="{P['bright']}">{REPO}</text>
     {desc}
     {tags}
     {figure}
