@@ -4,7 +4,7 @@ para embutir nos SVGs.
 Uso:
   python tools/prep_figure.py art/benimaru-retocado.png --seat-y 1250 --out assets/benimaru-sentado.png
   python tools/prep_figure.py art/benimaru-encostado-gemini.jpg --height 600 --out assets/benimaru-encostado.png
-  python tools/prep_figure.py art/benimaru-curriculo.png --flat --height 520 --out assets/benimaru-curriculo.png
+  python tools/prep_figure.py art/benimaru-curriculo-retocado.png --flat --height 520 --out assets/benimaru-curriculo.png
     --flat:   fundo de uma cor so, que nao e verde (remove so o que encosta na borda da imagem)
     --seat-y: altura (px, na imagem original) da beirada da mureta, onde
               ficam as palmas das mãos (só para a arte sentada).
