@@ -44,7 +44,19 @@
 </picture>
 
 <p align="center">
-<img src="https://skillicons.dev/icons?i=linux,kali,windows,py,java,cpp,html,css,git,github,aws&theme=dark&perline=11" alt="Linux, Kali Linux, Windows, Python, Java, C++, HTML, CSS, Git, GitHub, AWS" />
+<img src="https://skillicons.dev/icons?i=linux&theme=dark" width="48" alt="Linux" title="Linux" />&nbsp;
+<img src="https://skillicons.dev/icons?i=kali&theme=dark" width="48" alt="Kali Linux" title="Kali Linux" />&nbsp;
+<img src="https://skillicons.dev/icons?i=windows&theme=dark" width="48" alt="Windows" title="Windows" />&nbsp;
+<img src="https://skillicons.dev/icons?i=py&theme=dark" width="48" alt="Python" title="Python" />&nbsp;
+<img src="https://skillicons.dev/icons?i=java&theme=dark" width="48" alt="Java" title="Java" />&nbsp;
+<img src="https://skillicons.dev/icons?i=js&theme=dark" width="48" alt="JavaScript" title="JavaScript" />&nbsp;
+<img src="https://skillicons.dev/icons?i=cpp&theme=dark" width="48" alt="C++" title="C++" />&nbsp;
+<img src="https://skillicons.dev/icons?i=html&theme=dark" width="48" alt="HTML" title="HTML" />&nbsp;
+<img src="https://skillicons.dev/icons?i=css&theme=dark" width="48" alt="CSS" title="CSS" />&nbsp;
+<img src="assets/icons/sql.svg" width="48" alt="SQL" title="SQL" />&nbsp;
+<img src="https://skillicons.dev/icons?i=git&theme=dark" width="48" alt="Git" title="Git" />&nbsp;
+<img src="https://skillicons.dev/icons?i=github&theme=dark" width="48" alt="GitHub" title="GitHub" />&nbsp;
+<img src="https://skillicons.dev/icons?i=aws&theme=dark" width="48" alt="AWS" title="AWS" />
 </p>
 
 <picture>
@@ -75,8 +87,8 @@ Threat detection, SIEM, log analysis and incident response.
 </picture>
 
 <p align="center">
-<img src="https://github-readme-stats.vercel.app/api?username=PedroAHB&show_icons=true&custom_title=GitHub%20Stats&bg_color=09090b&title_color=e4e4e7&text_color=a1a1aa&icon_color=d4d4d8&border_color=27272a&ring_color=e4e4e7" height="170" alt="GitHub stats" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=PedroAHB&layout=compact&langs_count=6&bg_color=09090b&title_color=e4e4e7&text_color=a1a1aa&border_color=27272a" height="170" alt="Top languages" />
+<img src="https://raw.githubusercontent.com/PedroAHB/PedroAHB/output/stats-sobrio.svg" width="415" alt="GitHub stats" />
+<img src="https://raw.githubusercontent.com/PedroAHB/PedroAHB/output/langs-sobrio.svg" width="415" alt="Top languages" />
 </p>
 
 <p align="center">
@@ -89,6 +101,6 @@ Threat detection, SIEM, log analysis and incident response.
 </picture>
 
 <p align="center">
-<a href="https://github.com/PedroAHB/guia-ciberseguranca"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/guia-ciberseguranca-dark.svg" /><img src="assets/cards/guia-ciberseguranca-light.svg" width="415" alt="guia-ciberseguranca: Guide to cybersecurity tools for the Kali Linux operating system." /></picture></a>
+<a href="https://pedroahb.github.io/guia-ciberseguranca/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/guia-ciberseguranca-dark.svg" /><img src="assets/cards/guia-ciberseguranca-light.svg" width="415" alt="guia-ciberseguranca: Guide to cybersecurity tools for the Kali Linux operating system." /></picture></a>
 <a href="https://github.com/PedroAHB/sistema-locacao"><img src="assets/cards/sistema-locacao.svg" width="415" alt="sistema-locacao: Offline management system for equipment rental companies, built with Python, FastAPI and SQLite." /></a>
 </p>

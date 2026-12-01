@@ -16,12 +16,14 @@ from fontTools.ttLib import TTFont
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_header import DEFAULT_FONT, ROOT, anim_move, burst, figure_glitch  # noqa: E402
+from build_header import DEFAULT_FONT, ROOT, figure_glitch  # noqa: E402
 from build_projects import title_svg  # noqa: E402
+from glitch import anim_move, burst  # noqa: E402
 from palette import ASSETS, P  # noqa: E402
 
 PROJECTS = [
     {"repo": "guia-ciberseguranca",
+     "url": "https://pedroahb.github.io/guia-ciberseguranca/",   # sem url, o card abre o repositorio
      "desc": "Guide to cybersecurity tools for the Kali Linux operating system.",
      "tags": ["Kali Linux", "MkDocs"]},
     {"repo": "sistema-locacao",

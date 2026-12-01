@@ -7,7 +7,7 @@ from string import Template
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_cards import PROJECTS, filename, variants  # noqa: E402
-from palette import OUT, P  # noqa: E402
+from palette import NAME, OUT, P  # noqa: E402
 
 GH = "PedroAHB"
 THM = "https://tryhackme.com/p/pedroaugusto626"
@@ -19,10 +19,21 @@ CREDLY = [  # (id do badge publico, imagem, nome)
     ("2b0b9b73-4db7-4fc4-a466-777871fcb870", "7bf55491-f0df-488f-84bf-4d51ada45316/blob", "Cisco Networking Academy Learn-A-Thon 2026"),
 ]
 
+STACK = [  # (icone no skillicons.dev, nome); sem icone la: arquivo em assets/icons/
+    ("linux", "Linux"), ("kali", "Kali Linux"), ("windows", "Windows"), ("py", "Python"), ("java", "Java"),
+    ("js", "JavaScript"), ("cpp", "C++"), ("html", "HTML"), ("css", "CSS"), ("sql.svg", "SQL"),
+    ("git", "Git"), ("github", "GitHub"), ("aws", "AWS"),
+]
+
 
 def title(slug, alt):
     return (f'<picture>\n<source media="(prefers-color-scheme: dark)" srcset="assets/titles/{slug}-dark.svg" />\n'
             f'<img src="assets/titles/{slug}-light.svg" width="100%" alt="{alt}" />\n</picture>')
+
+
+def stack_icon(icon, name):
+    src = f"assets/icons/{icon}" if icon.endswith(".svg") else f"https://skillicons.dev/icons?i={icon}&theme=dark"
+    return f'<img src="{src}" width="48" alt="{name}" title="{name}" />'
 
 
 def project_link(i, p):
@@ -31,7 +42,8 @@ def project_link(i, p):
     if dark != light:
         img = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/{filename(p, dark)}" />'
                f'{img}</picture>')
-    return f'<a href="https://github.com/{GH}/{p["repo"]}">{img}</a>'
+    url = p.get("url", f"https://github.com/{GH}/{p['repo']}")
+    return f'<a href="{url}">{img}</a>'
 
 
 TEMPLATE = Template("""<div align="center">
@@ -67,7 +79,7 @@ $credly
 $t_stack
 
 <p align="center">
-<img src="https://skillicons.dev/icons?i=linux,kali,windows,py,java,cpp,html,css,git,github,aws&theme=dark&perline=11" alt="Linux, Kali Linux, Windows, Python, Java, C++, HTML, CSS, Git, GitHub, AWS" />
+$stack
 </p>
 
 $t_studying
@@ -92,8 +104,8 @@ Threat detection, SIEM, log analysis and incident response.
 $t_stats
 
 <p align="center">
-<img src="https://github-readme-stats.vercel.app/api?username=$gh&show_icons=true&custom_title=GitHub%20Stats&bg_color=$s_bg&title_color=$s_title&text_color=$s_text&icon_color=$s_icon&border_color=$s_border&ring_color=$s_ring" height="170" alt="GitHub stats" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=$gh&layout=compact&langs_count=6&bg_color=$s_bg&title_color=$s_title&text_color=$s_text&border_color=$s_border" height="170" alt="Top languages" />
+<img src="https://raw.githubusercontent.com/$gh/$gh/output/stats-$palette.svg" width="415" alt="GitHub stats" />
+<img src="https://raw.githubusercontent.com/$gh/$gh/output/langs-$palette.svg" width="415" alt="Top languages" />
 </p>
 
 <p align="center">
@@ -118,7 +130,8 @@ def main():
     # largura fixa: lado a lado no desktop, um embaixo do outro no celular
     projects = "\n".join(project_link(i, p) for i, p in enumerate(PROJECTS))
     text = TEMPLATE.substitute(
-        P["readme"], gh=GH, thm=THM, credly=credly, projects=projects,
+        P["readme"], gh=GH, thm=THM, palette=NAME, credly=credly, projects=projects,
+        stack="&nbsp;\n".join(stack_icon(*s) for s in STACK),
         t_whoami=title("whoami", "whoami"), t_certs=title("certifications", "Certifications"),
         t_stack=title("stack", "Tech Stack"), t_studying=title("studying", "Studying Now"),
         t_stats=title("stats", "GitHub Stats"))
