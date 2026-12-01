@@ -13,7 +13,14 @@
 <img src="assets/titles/whoami-light.svg" width="100%" alt="whoami" />
 </picture>
 
-<img src="assets/terminal.svg" width="100%" alt="$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2)." />
+<p><img src="assets/terminal.svg" width="100%" alt="$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2)." /></p>
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/titles/resume-dark.svg" />
+<img src="assets/titles/resume-light.svg" width="100%" alt="Resume" />
+</picture>
+
+<a href="https://github.com/PedroAHB/Curriculo_Pedro_LaTeX"><img src="assets/cards/resume.svg" width="100%" alt="Curriculo_Pedro_LaTeX: My resume as code: written in LaTeX with the moderncv class, versioned with Git and edited in Overleaf." /></a>
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/titles/certifications-dark.svg" />

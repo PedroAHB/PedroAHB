@@ -7,6 +7,7 @@ from string import Template
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_cards import PROJECTS, filename, variants  # noqa: E402
+from build_resume import DESC, REPO  # noqa: E402
 from palette import NAME, OUT, P  # noqa: E402
 
 GH = "PedroAHB"
@@ -58,7 +59,11 @@ TEMPLATE = Template("""<div align="center">
 
 $t_whoami
 
-<img src="assets/terminal.svg" width="100%" alt="$$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2)." />
+<p><img src="assets/terminal.svg" width="100%" alt="$$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2)." /></p>
+
+$t_resume
+
+<a href="https://github.com/$gh/$resume"><img src="assets/cards/resume.svg" width="100%" alt="$resume: $resume_desc" /></a>
 
 $t_certs
 
@@ -132,7 +137,8 @@ def main():
     text = TEMPLATE.substitute(
         P["readme"], gh=GH, thm=THM, palette=NAME, credly=credly, projects=projects,
         stack="&nbsp;\n".join(stack_icon(*s) for s in STACK),
-        t_whoami=title("whoami", "whoami"), t_certs=title("certifications", "Certifications"),
+        t_whoami=title("whoami", "whoami"), t_resume=title("resume", "Resume"),
+        resume=REPO, resume_desc=" ".join(DESC), t_certs=title("certifications", "Certifications"),
         t_stack=title("stack", "Tech Stack"), t_studying=title("studying", "Studying Now"),
         t_stats=title("stats", "GitHub Stats"))
     out = OUT / "README.md"

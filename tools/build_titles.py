@@ -16,6 +16,7 @@ from palette import ASSETS, P  # noqa: E402
 
 TITLES = {
     "whoami": "whoami",
+    "resume": "Resume",
     "certifications": "Certifications",
     "stack": "Tech Stack",
     "studying": "Studying Now",
