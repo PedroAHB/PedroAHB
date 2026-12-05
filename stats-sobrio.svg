@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="304" viewBox="0 0 600 304" role="img" aria-label="GitHub stats: 533 contributions in the last year, Public commits 157, Public pull requests 28, Public repositories 18, Active days (1 year) 53">
+  <title>GitHub Stats</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#09090b"/><stop offset="1" stop-color="#131316"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="1" cy="1" r="0.9">
+      <stop offset="0" stop-color="#d4d4d8" stop-opacity="0.1"/><stop offset="1" stop-color="#71717a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#e4e4e7"/><stop offset="1" stop-color="#9f9fa9"/>
+    </linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" fill-opacity="0.03"/></pattern>
+    <clipPath id="card"><rect width="600" height="304" rx="16"/></clipPath>
+  </defs>
+  <style>
+    .n { font: 700 26px 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace; }
+    .d { font: 400 20px 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace; fill: #b4b4bc; }
+    .v { font: 700 20px 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace; fill: #fafafa; }
+    .big { font: 700 46px 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace; }
+    .s { font: 400 16px 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace; fill: #b4b4bc; }
+  </style>
+  <g clip-path="url(#card)">
+    <rect width="600" height="304" fill="url(#bg)"/>
+    <rect width="600" height="304" fill="url(#glow)"/>
+    <text x="32" y="54" class="n" fill="#f4f4f5" fill-opacity="0.4">GitHub Stats<animateTransform attributeName="transform" type="translate" dur="4s" repeatCount="indefinite" calcMode="discrete" values="0 0;-6 1;4 -1;-5 0;0 0;0 0" keyTimes="0;0.86;0.9;0.94;0.97;1"/></text>
+    <text x="32" y="54" class="n" fill="#52525b" fill-opacity="0.9">GitHub Stats<animateTransform attributeName="transform" type="translate" dur="4s" repeatCount="indefinite" calcMode="discrete" values="0 0;6 -1;-4 1;5 0;0 0;0 0" keyTimes="0;0.86;0.9;0.94;0.97;1"/></text>
+    <text x="32" y="54" class="n" fill="#fafafa">GitHub Stats</text>
+    <text x="32" y="106" class="d">Public commits</text><text x="350" y="106" text-anchor="end" class="v">157</text><text x="32" y="162" class="d">Public pull requests</text><text x="350" y="162" text-anchor="end" class="v">28</text><text x="32" y="218" class="d">Public repositories</text><text x="350" y="218" text-anchor="end" class="v">18</text><text x="32" y="274" class="d">Active days (1 year)</text><text x="350" y="274" text-anchor="end" class="v">53</text><circle cx="476" cy="152" r="84" fill="none" stroke="url(#hot)" stroke-width="6"/><text x="476" y="160" text-anchor="middle" class="big" fill="#f4f4f5" fill-opacity="0.4">533<animateTransform attributeName="transform" type="translate" dur="4s" repeatCount="indefinite" calcMode="discrete" values="0 0;-5 1;4 -1;-4 0;0 0;0 0" keyTimes="0;0.86;0.9;0.94;0.97;1"/></text><text x="476" y="160" text-anchor="middle" class="big" fill="#52525b" fill-opacity="0.9">533<animateTransform attributeName="transform" type="translate" dur="4s" repeatCount="indefinite" calcMode="discrete" values="0 0;5 -1;-4 1;4 0;0 0;0 0" keyTimes="0;0.86;0.9;0.94;0.97;1"/></text><text x="476" y="160" text-anchor="middle" class="big" fill="url(#hot)" fill-opacity="1">533</text><text x="476" y="190" text-anchor="middle" class="s">last year</text><text x="476" y="274" text-anchor="middle" class="d">Contributions</text>
+    <rect width="600" height="304" fill="url(#scan)"/>
+    <rect x="1" y="1" width="598" height="302" rx="15" fill="none" stroke="#e4e4e7" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+</svg>
