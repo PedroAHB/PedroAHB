@@ -41,7 +41,7 @@
     <text x="34" y="336" class="t show" fill="#a1a1aa" xml:space="preserve" style="animation-delay:4.27s">blue-team/   cloud-security/   ethical-hacking/   networks/</text>
     <text x="34" y="378" class="t show" style="animation-delay:4.62s"><tspan fill="#e4e4e7" font-weight="700">pedro@hackner</tspan><tspan fill="#a1a1aa">:~$ </tspan></text>
     <text x="265.9" y="378" class="t type" fill="#fafafa" style="animation-delay:4.87s;animation-duration:0.55s;animation-timing-function:steps(10,end)">echo $LANG</text>
-    <text x="34" y="412" class="t show" fill="#b4b4bc" xml:space="preserve" style="animation-delay:5.62s">pt_BR (native) · en_US (Cambridge FCE B2)</text>
+    <text x="34" y="412" class="t show" fill="#b4b4bc" xml:space="preserve" style="animation-delay:5.62s">pt_BR (native) · en_US (Cambridge FCE B2) · de_DE (basic)</text>
     <text x="34" y="454" class="t show" style="animation-delay:5.96s"><tspan fill="#e4e4e7" font-weight="700">pedro@hackner</tspan><tspan fill="#a1a1aa">:~$ </tspan></text>
     <rect x="267.9" y="435" width="13.6" height="25" fill="#e4e4e7" class="cursor" style="animation-delay:5.96s"/>
     <rect width="1200" height="484" fill="url(#scan)"/>

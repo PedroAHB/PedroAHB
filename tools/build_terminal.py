@@ -21,7 +21,7 @@ SESSION = [
         "and IT support: hardware, operating systems and networks.",
     ]),
     ("ls ~/interests", ["dir:blue-team/   cloud-security/   ethical-hacking/   networks/"]),
-    ("echo $LANG", ["pt_BR (native) · en_US (Cambridge FCE B2)"]),
+    ("echo $LANG", ["pt_BR (native) · en_US (Cambridge FCE B2) · de_DE (basic)"]),
 ]
 
 W = 1200

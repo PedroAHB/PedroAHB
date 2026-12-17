@@ -13,7 +13,7 @@
 <img src="assets/titles/whoami-light.svg" width="100%" alt="whoami" />
 </picture>
 
-<p><img src="assets/terminal.svg" width="100%" alt="$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2)." /></p>
+<p><img src="assets/terminal.svg" width="100%" alt="$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2), German (basic)." /></p>
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/titles/resume-dark.svg" />
@@ -58,6 +58,7 @@
 <img src="https://skillicons.dev/icons?i=java&theme=dark" width="48" alt="Java" title="Java" />&nbsp;
 <img src="https://skillicons.dev/icons?i=js&theme=dark" width="48" alt="JavaScript" title="JavaScript" />&nbsp;
 <img src="https://skillicons.dev/icons?i=cpp&theme=dark" width="48" alt="C++" title="C++" />&nbsp;
+<img src="https://skillicons.dev/icons?i=cs&theme=dark" width="48" alt="C#" title="C#" />&nbsp;
 <img src="https://skillicons.dev/icons?i=html&theme=dark" width="48" alt="HTML" title="HTML" />&nbsp;
 <img src="https://skillicons.dev/icons?i=css&theme=dark" width="48" alt="CSS" title="CSS" />&nbsp;
 <img src="assets/icons/sql.svg" width="48" alt="SQL" title="SQL" />&nbsp;

@@ -22,7 +22,7 @@ CREDLY = [  # (id do badge publico, imagem, nome)
 
 STACK = [  # (icone no skillicons.dev, nome); sem icone la: arquivo em assets/icons/
     ("linux", "Linux"), ("kali", "Kali Linux"), ("windows", "Windows"), ("py", "Python"), ("java", "Java"),
-    ("js", "JavaScript"), ("cpp", "C++"), ("html", "HTML"), ("css", "CSS"), ("sql.svg", "SQL"),
+    ("js", "JavaScript"), ("cpp", "C++"), ("cs", "C#"), ("html", "HTML"), ("css", "CSS"), ("sql.svg", "SQL"),
     ("git", "Git"), ("github", "GitHub"), ("aws", "AWS"),
 ]
 
@@ -59,7 +59,7 @@ TEMPLATE = Template("""<div align="center">
 
 $t_whoami
 
-<p><img src="assets/terminal.svg" width="100%" alt="$$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2)." /></p>
+<p><img src="assets/terminal.svg" width="100%" alt="$$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2), German (basic)." /></p>
 
 $t_resume
 
