@@ -13,7 +13,10 @@
 <img src="assets/titles/whoami-light.svg" width="100%" alt="whoami" />
 </picture>
 
-<p><img src="assets/terminal.svg" width="100%" alt="$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2), German (basic)." /></p>
+<p><picture>
+<source media="(max-width: 600px)" srcset="assets/terminal-mobile.svg" />
+<img src="assets/terminal.svg" width="100%" alt="$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2), German (basic)." />
+</picture></p>
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/titles/resume-dark.svg" />
@@ -28,11 +31,11 @@
 </picture>
 
 <p align="center">
-<a href="https://www.credly.com/badges/dc0e4224-0c9b-482d-85f4-d558a650f6fc/public_url"><img src="https://images.credly.com/images/242902b5-f527-42ad-865e-977c9e1b5b58/image.png" width="88" alt="Cisco Ethical Hacker" /></a>
-<a href="https://www.credly.com/badges/6ebdb725-8821-421a-8a1f-190a0cba201f/public_url"><img src="https://images.credly.com/images/ddcc63a4-8ee9-42ef-8a68-cb7e39cfbfef/blob" width="88" alt="Google Cybersecurity Professional Certificate" /></a>
-<a href="https://www.credly.com/badges/513d4db8-0df6-4dbb-895c-1d8bf64dd107/public_url"><img src="https://images.credly.com/images/978f88dc-c247-4093-9d39-6efac3651297/image.png" width="88" alt="Cisco Network Technician Career Path" /></a>
-<a href="https://www.credly.com/badges/4a41c097-5e20-4558-8d5d-7879ee40ae3c/public_url"><img src="https://images.credly.com/images/92d90000-9c96-4dbd-a37d-8c47bf338bca/blob" width="88" alt="Cisco Digital Safety and Security Awareness" /></a>
-<a href="https://www.credly.com/badges/2b0b9b73-4db7-4fc4-a466-777871fcb870/public_url"><img src="https://images.credly.com/images/7bf55491-f0df-488f-84bf-4d51ada45316/blob" width="88" alt="Cisco Networking Academy Learn-A-Thon 2026" /></a>
+<a href="https://www.credly.com/badges/dc0e4224-0c9b-482d-85f4-d558a650f6fc/public_url"><img src="assets/badges/dc0e4224-0c9b-482d-85f4-d558a650f6fc.png" width="88" alt="Cisco Ethical Hacker" /></a>
+<a href="https://www.credly.com/badges/6ebdb725-8821-421a-8a1f-190a0cba201f/public_url"><img src="assets/badges/6ebdb725-8821-421a-8a1f-190a0cba201f.png" width="88" alt="Google Cybersecurity Professional Certificate" /></a>
+<a href="https://www.credly.com/badges/513d4db8-0df6-4dbb-895c-1d8bf64dd107/public_url"><img src="assets/badges/513d4db8-0df6-4dbb-895c-1d8bf64dd107.png" width="88" alt="Cisco Network Technician Career Path" /></a>
+<a href="https://www.credly.com/badges/4a41c097-5e20-4558-8d5d-7879ee40ae3c/public_url"><img src="assets/badges/4a41c097-5e20-4558-8d5d-7879ee40ae3c.png" width="88" alt="Cisco Digital Safety and Security Awareness" /></a>
+<a href="https://www.credly.com/badges/2b0b9b73-4db7-4fc4-a466-777871fcb870/public_url"><img src="assets/badges/2b0b9b73-4db7-4fc4-a466-777871fcb870.png" width="88" alt="Cisco Networking Academy Learn-A-Thon 2026" /></a>
 </p>
 
 <p align="center">
@@ -109,6 +112,6 @@ Threat detection, SIEM, log analysis and incident response.
 </picture>
 
 <p align="center">
-<a href="https://pedroahb.github.io/guia-ciberseguranca/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/guia-ciberseguranca-dark.svg" /><img src="assets/cards/guia-ciberseguranca-light.svg" width="415" alt="guia-ciberseguranca: Guide to cybersecurity tools for the Kali Linux operating system." /></picture></a>
-<a href="https://github.com/PedroAHB/sistema-locacao"><img src="assets/cards/sistema-locacao.svg" width="415" alt="sistema-locacao: Offline management system for equipment rental companies, built with Python, FastAPI and SQLite." /></a>
+<a href="https://pedroahb.github.io/guia-ciberseguranca/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/guia-ciberseguranca-dark.svg" /><img src="assets/cards/guia-ciberseguranca-light.svg" width="415" alt="guia-ciberseguranca: Guide to 48 cybersecurity tools on Kali Linux, in 11 categories, published as a site with MkDocs. Highlights: CodeQL, gitleaks, Dependabot, OpenSSF Scorecard." /></picture></a>
+<a href="https://github.com/PedroAHB/sistema-locacao"><img src="assets/cards/sistema-locacao.svg" width="415" alt="sistema-locacao: Offline management system for equipment rental companies, in Python, FastAPI and SQLite. Highlights: 4,900+ tests, PBKDF2 passwords, CSP headers." /></a>
 </p>

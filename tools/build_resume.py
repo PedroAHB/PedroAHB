@@ -3,7 +3,6 @@ curriculo em LaTeX (versao em ingles). O Benimaru (arte da capa do proprio repos
 
 Uso:  python tools/build_resume.py   (ou build_all.py)
 """
-import base64
 import sys
 from html import escape
 from pathlib import Path
@@ -11,7 +10,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_header import ROOT, figure_glitch  # noqa: E402
+from build_header import ROOT, embed_image, figure_glitch  # noqa: E402
 from glitch import anim_move, burst  # noqa: E402
 from palette import ASSETS, P  # noqa: E402
 
@@ -44,8 +43,8 @@ def main():
 
     im = Image.open(FIG)
     fw = FIG_H * im.width / im.height
-    data = base64.b64encode(FIG.read_bytes()).decode()
-    fig_defs, figure = figure_glitch(data, W - FIG_RIGHT - fw, H - FIG_H, fw, FIG_H)
+    href = embed_image(FIG)
+    fig_defs, figure = figure_glitch(href, W - FIG_RIGHT - fw, H - FIG_H, fw, FIG_H)
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{REPO}: {escape(' '.join(DESC))}">
   <title>{REPO}</title>

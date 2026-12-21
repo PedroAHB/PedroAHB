@@ -1,9 +1,12 @@
-"""Gera assets/terminal.svg: janela de terminal no tema fogo cyber para a secao whoami,
+"""Gera assets/terminal.svg: janela de terminal no estilo do perfil para a secao whoami,
 com os comandos sendo digitados e as respostas aparecendo (toca uma vez e para).
+Gera tambem assets/terminal-mobile.svg, mais estreito e com as linhas quebradas, que o
+README usa em telas de ate 600 px (no celular o texto do largo ficava com uns 6 px).
 
 Edite SESSION para mudar o conteudo.  Uso:  python tools/build_terminal.py
 """
 import sys
+import textwrap
 from html import escape
 from pathlib import Path
 
@@ -24,7 +27,6 @@ SESSION = [
     ("echo $LANG", ["pt_BR (native) · en_US (Cambridge FCE B2) · de_DE (basic)"]),
 ]
 
-W = 1200
 FS = 22             # tamanho da fonte
 LH = 34             # altura da linha
 PAD_X, TOP = 34, 82
@@ -34,14 +36,30 @@ TYPE_S = 0.055      # segundos por caractere digitado
 FONT = "'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace"
 
 
-def build():
+MOBILE_W = 600
+
+
+def wrap_session(cols):
+    """Quebra cada saida em linhas de ate cols caracteres (mantendo o "dir:" das pastas)."""
+    out = []
+    for cmd, outs in SESSION:
+        is_dir = outs and outs[0].startswith("dir:")
+        text = " ".join(o[4:] if is_dir else o for o in outs)
+        lines = textwrap.wrap(" ".join(text.split()) if not is_dir else text, cols, break_on_hyphens=False)
+        out.append((cmd, ["dir:" + line for line in lines] if is_dir else lines))
+    return out
+
+
+def build(w=1200, name="terminal.svg"):
+    W = w
+    session = SESSION if w >= 1200 else wrap_session(int((w - 2 * PAD_X) / CHAR_W))
     # Animacao em CSS (atrasos por elemento): funciona quando o SVG e exibido como <img>,
     # como no README do GitHub.
     lines = []
     t = 0.4
     y = TOP
     prompt_w = len(PROMPT_USER + PROMPT_PATH) * CHAR_W
-    for cmd, outs in SESSION + [("", [])]:
+    for cmd, outs in session + [("", [])]:
         # prompt
         lines.append(
             f'<text x="{PAD_X}" y="{y}" class="t show" style="animation-delay:{t:.2f}s">'
@@ -105,10 +123,11 @@ def build():
   </g>
 </svg>
 """
-    out = ASSETS / "terminal.svg"
+    out = ASSETS / name
     out.write_text(svg, encoding="utf-8")
     print(f"ok -> {out}  {W}x{H}  anima por {t:.1f}s")
 
 
 if __name__ == "__main__":
     build()
+    build(MOBILE_W, "terminal-mobile.svg")

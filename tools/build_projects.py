@@ -9,7 +9,6 @@ Card fora do README atual (guardado para reuso): nao faz parte do build_all.py. 
 
 Uso:  python tools/build_projects.py
 """
-import base64
 import sys
 from pathlib import Path
 
@@ -17,7 +16,7 @@ from fontTools.ttLib import TTFont
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_header import DEFAULT_FONT, ROOT, W, embers, figure_glitch, text_path  # noqa: E402
+from build_header import DEFAULT_FONT, ROOT, W, embed_image, embers, figure_glitch, text_path  # noqa: E402
 from build_titles import THEMES  # noqa: E402
 from glitch import FLICK_KT, anim, anim_move, burst  # noqa: E402
 from palette import ASSETS, P  # noqa: E402
@@ -93,9 +92,9 @@ def build_theme(theme):
     srect = f'x="0" y="{ys[0]}" width="{W}" height="{cap_h * 0.18:.0f}"'
 
     # Benimaru sentado na borda do card
-    data = base64.b64encode(FIG.read_bytes()).decode()
+    href = embed_image(FIG)
     fx, fy = SEAT_X - fw / 2, card_y - FIG_H * FIG_SEAT
-    fig_defs, fig = figure_glitch(data, fx, fy, fw, FIG_H)
+    fig_defs, fig = figure_glitch(href, fx, fy, fw, FIG_H)
     # titulo da secao no espaco livre acima do card, a esquerda do Benimaru
     t_defs, t_body = title_svg(font, theme, card_y - 34, fx - 30)
 

@@ -6,7 +6,6 @@ no 2o, o Benimaru sentado na borda do card. Do 3o em diante, o card e simples.
 
 Uso:  python tools/build_cards.py   (ou build_all.py)
 """
-import base64
 import sys
 import textwrap
 from html import escape
@@ -16,19 +15,19 @@ from fontTools.ttLib import TTFont
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_header import DEFAULT_FONT, ROOT, figure_glitch  # noqa: E402
+from build_header import DEFAULT_FONT, ROOT, embed_image, figure_glitch  # noqa: E402
 from build_projects import title_svg  # noqa: E402
 from glitch import anim_move, burst  # noqa: E402
 from palette import ASSETS, P  # noqa: E402
 
-PROJECTS = [
+PROJECTS = [  # tags = provas (seguranca, testes); confira nos repositorios antes de mudar
     {"repo": "guia-ciberseguranca",
      "url": "https://pedroahb.github.io/guia-ciberseguranca/",   # sem url, o card abre o repositorio
-     "desc": "Guide to cybersecurity tools for the Kali Linux operating system.",
-     "tags": ["Kali Linux", "MkDocs"]},
+     "desc": "Guide to 48 cybersecurity tools on Kali Linux, in 11 categories, published as a site with MkDocs.",
+     "tags": ["CodeQL", "gitleaks", "Dependabot", "OpenSSF Scorecard"]},
     {"repo": "sistema-locacao",
-     "desc": "Offline management system for equipment rental companies, built with Python, FastAPI and SQLite.",
-     "tags": ["Python", "FastAPI", "SQLite"]},
+     "desc": "Offline management system for equipment rental companies, in Python, FastAPI and SQLite.",
+     "tags": ["4,900+ tests", "PBKDF2 passwords", "CSP headers"]},
 ]
 
 W, CARD_H = 600, 226
@@ -76,8 +75,8 @@ def card(index, p, variant):
     elif index == 1:
         im = Image.open(FIG)
         fw = FIG_H * im.width / im.height
-        data = base64.b64encode(FIG.read_bytes()).decode()
-        extra_defs, figure = figure_glitch(data, SEAT_X - fw / 2, strip - FIG_H * FIG_SEAT, fw, FIG_H)
+        href = embed_image(FIG)
+        extra_defs, figure = figure_glitch(href, SEAT_X - fw / 2, strip - FIG_H * FIG_SEAT, fw, FIG_H)
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{name}: {escape(p['desc'])}">
   <title>{name}</title>

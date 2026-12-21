@@ -12,7 +12,7 @@ from palette import NAME, OUT, P  # noqa: E402
 
 GH = "PedroAHB"
 THM = "https://tryhackme.com/p/pedroaugusto626"
-CREDLY = [  # (id do badge publico, imagem, nome)
+CREDLY = [  # (id do badge publico, imagem no Credly, nome); tools/fetch_badges.py baixa em assets/badges/
     ("dc0e4224-0c9b-482d-85f4-d558a650f6fc", "242902b5-f527-42ad-865e-977c9e1b5b58/image.png", "Cisco Ethical Hacker"),
     ("6ebdb725-8821-421a-8a1f-190a0cba201f", "ddcc63a4-8ee9-42ef-8a68-cb7e39cfbfef/blob", "Google Cybersecurity Professional Certificate"),
     ("513d4db8-0df6-4dbb-895c-1d8bf64dd107", "978f88dc-c247-4093-9d39-6efac3651297/image.png", "Cisco Network Technician Career Path"),
@@ -39,7 +39,7 @@ def stack_icon(icon, name):
 
 def project_link(i, p):
     dark, light = (variants(i) * 2)[:2]
-    img = f'<img src="assets/cards/{filename(p, light)}" width="415" alt="{p["repo"]}: {p["desc"]}" />'
+    img = f'<img src="assets/cards/{filename(p, light)}" width="415" alt="{p["repo"]}: {p["desc"]} Highlights: {', '.join(p["tags"])}." />'
     if dark != light:
         img = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/{filename(p, dark)}" />'
                f'{img}</picture>')
@@ -59,7 +59,10 @@ TEMPLATE = Template("""<div align="center">
 
 $t_whoami
 
-<p><img src="assets/terminal.svg" width="100%" alt="$$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2), German (basic)." /></p>
+<p><picture>
+<source media="(max-width: 600px)" srcset="assets/terminal-mobile.svg" />
+<img src="assets/terminal.svg" width="100%" alt="$$ whoami: Pedro Hackner, Information Systems student at UFVJM (2021-2027), Brazil. Aspiring cybersecurity professional focused on cloud security and ethical hacking, with a background in systems development, process automation (n8n) and IT support. Interests: blue team, cloud security, ethical hacking, networks. Languages: Portuguese (native), English (Cambridge FCE B2), German (basic)." />
+</picture></p>
 
 $t_resume
 
@@ -130,7 +133,7 @@ $projects
 
 def main():
     credly = "\n".join(
-        f'<a href="https://www.credly.com/badges/{bid}/public_url"><img src="https://images.credly.com/images/{img}" width="88" alt="{name}" /></a>'
+        f'<a href="https://www.credly.com/badges/{bid}/public_url"><img src="assets/badges/{bid}.png" width="88" alt="{name}" /></a>'
         for bid, img, name in CREDLY)
     # largura fixa: lado a lado no desktop, um embaixo do outro no celular
     projects = "\n".join(project_link(i, p) for i, p in enumerate(PROJECTS))

@@ -16,6 +16,7 @@ Uso:
 """
 import argparse
 import base64
+import io
 import random
 import sys
 from pathlib import Path
@@ -122,7 +123,14 @@ def lean_metrics(path):
     return float(np.median(rights)) / w, (rows.max() + 1) / h
 
 
-def figure_glitch(data, fx, fy, fw, fh):
+def embed_image(path, quality=88):
+    """Arte do Benimaru como data URI WebP (com transparencia): uns 75% menor que o PNG."""
+    buf = io.BytesIO()
+    Image.open(path).save(buf, "WEBP", quality=quality, method=6)
+    return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def figure_glitch(href, fx, fy, fw, fh):
     """Benimaru com o MESMO glitch do nome (mesmo relogio KT): copias rosa/ambar que se
     separam, faixas horizontais deslocadas e piscada. Fora da rajada, imagem limpa."""
     bands = [  # (y em fracao da altura nos estados s1,s2,s3 | altura | dx em s1,s2,s3)
@@ -131,7 +139,7 @@ def figure_glitch(data, fx, fy, fw, fh):
     ]
     pad = 30
     defs = [
-        f'<image id="beni" href="data:image/png;base64,{data}" x="{fx:.1f}" y="{fy:.1f}" width="{fw:.1f}" height="{fh:.1f}" preserveAspectRatio="none"/>',
+        f'<image id="beni" href="{href}" x="{fx:.1f}" y="{fy:.1f}" width="{fw:.1f}" height="{fh:.1f}" preserveAspectRatio="none"/>',
         f'<filter id="tintPink"><feColorMatrix type="matrix" values="{tint(P["pink"], round(0.9 * P["pink_op"] / 0.85, 2))}"/></filter>',
         f'<filter id="tintAmber"><feColorMatrix type="matrix" values="{tint(P["amber"], round(0.9 * P["amber_op"] / 0.85, 2))}"/></filter>',
     ]
@@ -210,12 +218,12 @@ def build(args):
         # costas encostadas na borda esquerda da logo; chao = base da logo
         fx = (lx + LEAN_OVERLAP * D) - back * fw
         fy = logo_bot - ground * fh
-        data = base64.b64encode(Path(args.figure).read_bytes()).decode()
+        href = embed_image(args.figure)
         if args.no_fig_glitch:
-            fig = (f'<image href="data:image/png;base64,{data}" x="{fx:.1f}" y="{fy:.1f}" '
+            fig = (f'<image href="{href}" x="{fx:.1f}" y="{fy:.1f}" '
                    f'width="{fw:.1f}" height="{fh:.1f}" preserveAspectRatio="none" filter="url(#figShadow)"/>')
         else:
-            fig_defs, fig = figure_glitch(data, fx, fy, fw, fh)
+            fig_defs, fig = figure_glitch(href, fx, fy, fw, fh)
     H = round(logo_bot + BOTTOM_MARGIN)
     # faixas glitch (uma no nome, uma na logo): copia deslocada COM o mesmo degrade
     on = burst(0, 1, 1, 1)

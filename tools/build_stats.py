@@ -31,6 +31,7 @@ query($login: String!, $prs: String!) {
   user(login: $login) {
     contributionsCollection { contributionCalendar {
       totalContributions weeks { contributionDays { contributionCount } } } }
+    # shortcut: le so os primeiros 100 repositorios publicos; paginar se passar disso
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC) {
       totalCount
       nodes { isFork stargazerCount
