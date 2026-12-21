@@ -79,13 +79,13 @@
 <tr>
 <td width="50%" valign="top">
 
-**Cloud Security · AWS**<br />
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/cloud-security-dark.svg" /><img src="assets/icons/cloud-security-light.svg" width="22" alt="" /></picture> **Cloud Security · AWS**<br />
 Securing cloud workloads: identity and access management, hardening, logging and monitoring.
 
 </td>
 <td width="50%" valign="top">
 
-**Blue Team · SOC**<br />
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/blue-team-dark.svg" /><img src="assets/icons/blue-team-light.svg" width="22" alt="" /></picture> **Blue Team · SOC**<br />
 Threat detection, SIEM, log analysis and incident response.
 
 </td>

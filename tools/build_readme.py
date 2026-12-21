@@ -32,6 +32,12 @@ def title(slug, alt):
             f'<img src="assets/titles/{slug}-light.svg" width="100%" alt="{alt}" />\n</picture>')
 
 
+def theme_icon(name, size=22):
+    """Icone preto e branco (assets/icons/<nome>-dark|light.svg) que segue o tema do GitHub."""
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/{name}-dark.svg" />'
+            f'<img src="assets/icons/{name}-light.svg" width="{size}" alt="" /></picture>')
+
+
 def stack_icon(icon, name):
     src = f"assets/icons/{icon}" if icon.endswith(".svg") else f"https://skillicons.dev/icons?i={icon}&theme=dark"
     return f'<img src="{src}" width="48" alt="{name}" title="{name}" />'
@@ -96,13 +102,13 @@ $t_studying
 <tr>
 <td width="50%" valign="top">
 
-**Cloud Security · AWS**<br />
+$i_cloud **Cloud Security · AWS**<br />
 Securing cloud workloads: identity and access management, hardening, logging and monitoring.
 
 </td>
 <td width="50%" valign="top">
 
-**Blue Team · SOC**<br />
+$i_blueteam **Blue Team · SOC**<br />
 Threat detection, SIEM, log analysis and incident response.
 
 </td>
@@ -140,6 +146,7 @@ def main():
     text = TEMPLATE.substitute(
         P["readme"], gh=GH, thm=THM, palette=NAME, credly=credly, projects=projects,
         stack="&nbsp;\n".join(stack_icon(*s) for s in STACK),
+        i_cloud=theme_icon("cloud-security"), i_blueteam=theme_icon("blue-team"),
         t_whoami=title("whoami", "whoami"), t_resume=title("resume", "Resume"),
         resume=REPO, resume_desc=" ".join(DESC), t_certs=title("certifications", "Certifications"),
         t_stack=title("stack", "Tech Stack"), t_studying=title("studying", "Studying Now"),
