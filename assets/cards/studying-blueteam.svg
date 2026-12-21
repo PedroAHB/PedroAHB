@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="244" viewBox="0 0 600 244" role="img" aria-label="Blue Team · SOC: Threat detection, SIEM, log analysis and incident response.">
+  <title>Blue Team · SOC</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#09090b"/><stop offset="1" stop-color="#131316"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="1" cy="1" r="0.9">
+      <stop offset="0" stop-color="#d4d4d8" stop-opacity="0.1"/><stop offset="1" stop-color="#71717a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" fill-opacity="0.03"/></pattern>
+    <clipPath id="card"><rect width="600" height="244" rx="16"/></clipPath>
+  </defs>
+  <style>
+    .n { font: 700 26px 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace; }
+    .d { font: 400 20px 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace; fill: #b4b4bc; }
+    .g { font: 600 16px 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace; fill: #e4e4e7; }
+  </style>
+  <g clip-path="url(#card)">
+    <rect width="600" height="244" fill="url(#bg)"/>
+    <rect width="600" height="244" fill="url(#glow)"/>
+    <g transform="translate(32 30.2) scale(1.25)" fill="none" stroke="#e4e4e7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.75 19 5.5v5.25c0 4.6-2.95 8.55-7 10-4.05-1.45-7-5.4-7-10V5.5Z"/><path d="M7.75 12.5h2.25l1.25-2.75 1.75 5.25 1.25-2.5h2"/></g>
+    <text x="74" y="54" class="n" fill="#f4f4f5" fill-opacity="0.4">Blue Team · SOC<animateTransform attributeName="transform" type="translate" dur="4s" repeatCount="indefinite" calcMode="discrete" values="0 0;-6 1;4 -1;-5 0;0 0;0 0" keyTimes="0;0.86;0.9;0.94;0.97;1"/></text>
+    <text x="74" y="54" class="n" fill="#52525b" fill-opacity="0.9">Blue Team · SOC<animateTransform attributeName="transform" type="translate" dur="4s" repeatCount="indefinite" calcMode="discrete" values="0 0;6 -1;-4 1;5 0;0 0;0 0" keyTimes="0;0.86;0.9;0.94;0.97;1"/></text>
+    <text x="74" y="54" class="n" fill="#fafafa">Blue Team · SOC</text>
+    <text x="32" y="98" class="d">Threat detection, SIEM, log analysis and</text><text x="32" y="127" class="d">incident response.</text>
+    <rect x="32" y="184" width="64" height="28" rx="6" fill="#e4e4e7" fill-opacity="0.07" stroke="#e4e4e7" stroke-opacity="0.18"/><text x="64" y="203" text-anchor="middle" class="g">SIEM</text><rect x="106" y="184" width="143" height="28" rx="6" fill="#e4e4e7" fill-opacity="0.07" stroke="#e4e4e7" stroke-opacity="0.18"/><text x="177" y="203" text-anchor="middle" class="g">Log analysis</text><rect x="259" y="184" width="193" height="28" rx="6" fill="#e4e4e7" fill-opacity="0.07" stroke="#e4e4e7" stroke-opacity="0.18"/><text x="355" y="203" text-anchor="middle" class="g">Incident response</text>
+    <rect width="600" height="244" fill="url(#scan)"/>
+    <rect x="1" y="1" width="598" height="242" rx="15" fill="none" stroke="#e4e4e7" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+</svg>

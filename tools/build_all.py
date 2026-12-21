@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STEPS = ["build_header.py", "build_titles.py", "build_terminal.py", "build_cards.py", "build_resume.py",
+STEPS = ["build_header.py", "build_titles.py", "build_terminal.py", "build_cards.py", "build_resume.py", "build_studying.py",
          "build_readme.py"]
 
 

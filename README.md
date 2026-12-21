@@ -75,22 +75,10 @@
 <img src="assets/titles/studying-light.svg" width="100%" alt="Studying Now" />
 </picture>
 
-<table align="center">
-<tr>
-<td width="50%" valign="top">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/cloud-security-dark.svg" /><img src="assets/icons/cloud-security-light.svg" width="22" alt="" /></picture> **Cloud Security · AWS**<br />
-Securing cloud workloads: identity and access management, hardening, logging and monitoring.
-
-</td>
-<td width="50%" valign="top">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/blue-team-dark.svg" /><img src="assets/icons/blue-team-light.svg" width="22" alt="" /></picture> **Blue Team · SOC**<br />
-Threat detection, SIEM, log analysis and incident response.
-
-</td>
-</tr>
-</table>
+<p align="center">
+<img src="assets/cards/studying-cloud.svg" width="415" alt="Cloud Security · AWS: Securing cloud workloads: identity and access management, hardening, logging and monitoring." />
+<img src="assets/cards/studying-blueteam.svg" width="415" alt="Blue Team · SOC: Threat detection, SIEM, log analysis and incident response." />
+</p>
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/titles/stats-dark.svg" />

@@ -8,6 +8,7 @@ from string import Template
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_cards import PROJECTS, filename, variants  # noqa: E402
 from build_resume import DESC, REPO  # noqa: E402
+from build_studying import STUDIES  # noqa: E402
 from palette import NAME, OUT, P  # noqa: E402
 
 GH = "PedroAHB"
@@ -30,12 +31,6 @@ STACK = [  # (icone no skillicons.dev, nome); sem icone la: arquivo em assets/ic
 def title(slug, alt):
     return (f'<picture>\n<source media="(prefers-color-scheme: dark)" srcset="assets/titles/{slug}-dark.svg" />\n'
             f'<img src="assets/titles/{slug}-light.svg" width="100%" alt="{alt}" />\n</picture>')
-
-
-def theme_icon(name, size=22):
-    """Icone preto e branco (assets/icons/<nome>-dark|light.svg) que segue o tema do GitHub."""
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/{name}-dark.svg" />'
-            f'<img src="assets/icons/{name}-light.svg" width="{size}" alt="" /></picture>')
 
 
 def stack_icon(icon, name):
@@ -98,22 +93,9 @@ $stack
 
 $t_studying
 
-<table align="center">
-<tr>
-<td width="50%" valign="top">
-
-$i_cloud **Cloud Security · AWS**<br />
-Securing cloud workloads: identity and access management, hardening, logging and monitoring.
-
-</td>
-<td width="50%" valign="top">
-
-$i_blueteam **Blue Team · SOC**<br />
-Threat detection, SIEM, log analysis and incident response.
-
-</td>
-</tr>
-</table>
+<p align="center">
+$studying
+</p>
 
 $t_stats
 
@@ -146,7 +128,8 @@ def main():
     text = TEMPLATE.substitute(
         P["readme"], gh=GH, thm=THM, palette=NAME, credly=credly, projects=projects,
         stack="&nbsp;\n".join(stack_icon(*s) for s in STACK),
-        i_cloud=theme_icon("cloud-security"), i_blueteam=theme_icon("blue-team"),
+        studying="\n".join(
+            f'<img src="assets/cards/{x["slug"]}.svg" width="415" alt="{x["title"]}: {x["desc"]}" />' for x in STUDIES),
         t_whoami=title("whoami", "whoami"), t_resume=title("resume", "Resume"),
         resume=REPO, resume_desc=" ".join(DESC), t_certs=title("certifications", "Certifications"),
         t_stack=title("stack", "Tech Stack"), t_studying=title("studying", "Studying Now"),
