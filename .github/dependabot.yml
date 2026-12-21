@@ -1,0 +1,17 @@
+# Atualiza as Actions do workflow (respeita o pin por SHA e atualiza o comentario da versao).
+# Documentacao: https://docs.github.com/pt/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "America/Sao_Paulo"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

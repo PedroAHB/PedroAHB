@@ -1,6 +1,10 @@
 # Gera a cobrinha que come o grafico de contribuicoes e os cards de estatisticas
 # (tools/build_stats.py), nas duas paletas, e publica os SVGs no branch "output",
 # que o README usa.
+#
+# Seguranca: Actions fixadas pelo SHA do commit (uma tag pode ser movida para outro codigo;
+# o Dependabot atualiza o SHA e o comentario da versao), token so de leitura por padrao e
+# escrita apenas no job que publica.
 name: Generate snake and stats
 
 on:
@@ -11,14 +15,21 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
+
+# duas execucoes seguidas (push + agendada) nao publicam no branch output ao mesmo tempo
+concurrency:
+  group: snake-and-stats
+  cancel-in-progress: false
 
 jobs:
   snake:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write   # publicar no branch output
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -27,7 +38,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: Platane/snk@v3
+      - uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
@@ -36,7 +47,7 @@ jobs:
             dist/snake-sobrio-dark.svg?palette=github-dark&color_snake=#e4e4e7&color_dots=#161b22,#27272a,#52525b,#a1a1aa,#e4e4e7
             dist/snake-sobrio-light.svg?color_snake=#18181b&color_dots=#ebedf0,#d4d4d8,#a1a1aa,#52525b,#18181b
 
-      - uses: crazy-max/ghaction-github-pages@v5
+      - uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output
           build_dir: dist
