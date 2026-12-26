@@ -102,4 +102,6 @@
 <p align="center">
 <a href="https://pedroahb.github.io/guia-ciberseguranca/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/guia-ciberseguranca-dark.svg" /><img src="assets/cards/guia-ciberseguranca-light.svg" width="415" alt="guia-ciberseguranca: Guide to 48 cybersecurity tools on Kali Linux, in 11 categories, published as a site with MkDocs. Highlights: CodeQL, gitleaks, Dependabot, OpenSSF Scorecard." /></picture></a>
 <a href="https://github.com/PedroAHB/sistema-locacao"><img src="assets/cards/sistema-locacao.svg" width="415" alt="sistema-locacao: Offline management system for equipment rental companies, in Python, FastAPI and SQLite. Highlights: 4,900+ tests, PBKDF2 passwords, CSP headers." /></a>
+<a href="https://github.com/PedroAHB/lab-deteccao-siem"><img src="assets/cards/lab-deteccao-siem.svg" width="415" alt="lab-deteccao-siem: SIEM detection lab with Wazuh: 8 attacks on Windows, custom Sigma rules and a simulated incident. Highlights: MITRE ATT&CK, Sigma rules, Sysmon." /></a>
+<a href="https://github.com/PedroAHB/analisador-phishing"><img src="assets/cards/analisador-phishing.svg" width="415" alt="analisador-phishing: Analyzes suspicious emails (.eml) offline in Python: links, attachments and sender checks. Highlights: SPF / DKIM / DMARC, 157 tests, No dependencies." /></a>
 </p>

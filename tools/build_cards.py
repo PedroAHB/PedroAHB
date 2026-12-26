@@ -28,6 +28,12 @@ PROJECTS = [  # tags = provas (seguranca, testes); confira nos repositorios ante
     {"repo": "sistema-locacao",
      "desc": "Offline management system for equipment rental companies, in Python, FastAPI and SQLite.",
      "tags": ["4,900+ tests", "PBKDF2 passwords", "CSP headers"]},
+    {"repo": "lab-deteccao-siem",
+     "desc": "SIEM detection lab with Wazuh: 8 attacks on Windows, custom Sigma rules and a simulated incident.",
+     "tags": ["MITRE ATT&CK", "Sigma rules", "Sysmon"]},
+    {"repo": "analisador-phishing",
+     "desc": "Analyzes suspicious emails (.eml) offline in Python: links, attachments and sender checks.",
+     "tags": ["SPF / DKIM / DMARC", "157 tests", "No dependencies"]},
 ]
 
 W, CARD_H = 600, 226
